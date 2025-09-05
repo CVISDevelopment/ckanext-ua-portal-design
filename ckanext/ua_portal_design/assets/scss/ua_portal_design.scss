@@ -1,0 +1,18 @@
+// UA Portal Design - Main Stylesheet
+// Ukrainian localized design for CKAN data portal
+
+// Import design tokens and mixins
+@import 'tokens';
+@import 'mixins';
+
+// Import base styles
+@import 'base/header';
+
+// Import component styles
+@import 'components/buttons';
+@import 'components/forms';
+@import 'components/stages';
+
+// Import page-specific styles
+@import 'pages/dataset_new';
+

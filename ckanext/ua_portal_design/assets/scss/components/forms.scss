@@ -1,0 +1,199 @@
+// UA Portal Design Form Components
+
+.form-group {
+  margin-bottom: $ua-space-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.form-label {
+  display: block;
+  margin-bottom: $ua-space-xs;
+  font-weight: $ua-font-weight-normal;
+  color: $ua-text-secondary;
+  font-size: $ua-font-size-base;
+  line-height: $ua-line-height-normal;
+}
+
+.form-control {
+  @include ua-form-control;
+  
+  &.form-control-sm {
+    padding: $ua-space-xs $ua-space-md;
+    font-size: $ua-font-size-sm;
+  }
+
+  &.form-control-lg {
+    padding: $ua-space-md $ua-space-xl;
+    font-size: $ua-font-size-lg;
+  }
+}
+
+// Textarea specific styles
+textarea.form-control {
+  resize: vertical;
+  min-height: 110px;
+  padding-top: $ua-space-sm + 1px;
+  padding-bottom: $ua-space-xs;
+}
+
+// Select styles
+select.form-control {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right $ua-space-sm center;
+  background-repeat: no-repeat;
+  background-size: 16px 12px;
+  padding-right: $ua-space-3xl;
+}
+
+// Radio and checkbox styles
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: $ua-space-sm;
+  margin-bottom: $ua-space-sm;
+
+  .form-check-input {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    border: 1px solid $ua-border;
+    
+    &[type="radio"] {
+      border-radius: 50%;
+    }
+    
+    &[type="checkbox"] {
+      border-radius: $ua-radius-sm;
+    }
+    
+    &:checked {
+      background-color: $ua-primary;
+      border-color: $ua-primary;
+    }
+    
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 0.2rem rgba($ua-primary, 0.25);
+    }
+  }
+
+  .form-check-label {
+    font-size: $ua-font-size-base;
+    color: $ua-text-primary;
+    cursor: pointer;
+  }
+}
+
+// Form validation states
+.form-control,
+.form-check-input {
+  &.is-valid {
+    border-color: $ua-success;
+    
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba($ua-success, 0.25);
+    }
+  }
+
+  &.is-invalid {
+    border-color: $ua-danger;
+    
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba($ua-danger, 0.25);
+    }
+  }
+}
+
+// Form feedback
+.valid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: $ua-space-xs;
+  font-size: $ua-font-size-sm;
+  color: $ua-success;
+}
+
+.invalid-feedback,
+.error-block {
+  display: block;
+  width: 100%;
+  margin-top: $ua-space-xs;
+  font-size: $ua-font-size-sm;
+  color: $ua-danger;
+}
+
+// Form help text
+.form-text {
+  margin-top: $ua-space-xs;
+  font-size: $ua-font-size-sm;
+  color: $ua-text-muted;
+}
+
+// Input groups
+.input-group {
+  display: flex;
+  width: 100%;
+
+  .input-group-text {
+    display: flex;
+    align-items: center;
+    padding: $ua-space-sm $ua-space-md;
+    font-size: $ua-font-size-base;
+    font-weight: $ua-font-weight-normal;
+    color: $ua-text-muted;
+    background-color: $ua-background-subtle;
+    border: 1px solid $ua-border;
+    border-radius: $ua-radius;
+  }
+
+  .form-control {
+    flex: 1;
+  }
+
+  > :not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: 0;
+  }
+
+  > :not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+
+// Floating labels
+.form-floating {
+  position: relative;
+
+  .form-control {
+    padding: $ua-space-lg $ua-space-md $ua-space-sm;
+    
+    &::placeholder {
+      color: transparent;
+    }
+    
+    &:focus,
+    &:not(:placeholder-shown) {
+      + .form-label {
+        opacity: 0.65;
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+      }
+    }
+  }
+
+  .form-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    padding: $ua-space-md;
+    pointer-events: none;
+    border: 1px solid transparent;
+    transform-origin: 0 0;
+    transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+  }
+}

@@ -1,0 +1,31 @@
+{#
+Inserts a stepped progress indicator for the new package form with Ukrainian localization.
+
+stages - A list of states for each of the three stages. Missing stages default
+         to "uncomplete".
+
+Example:
+
+    {% snippet 'package/snippets/stages.html', stages=['active'] %}
+    {% snippet 'package/snippets/stages.html', stages=['complete', 'active'] %}
+    {% snippet 'package/snippets/stages.html', stages=['active', 'complete'] %}
+
+#}
+{% set s1 = stages[0] if stages and stages|length > 0 else 'active' %}
+{% set s2 = stages[1] if stages and stages|length > 1 else 'uncomplete' %}
+{% set dataset_type = dataset_type or h.default_package_type() %}
+
+<div class="dataset-creation-steps">
+  <div class="step-card {% if s1 == 'active' %}active{% endif %}">
+    <div class="nav-icon">
+      <div class="icon-container">1</div>
+    </div>
+    <div class="label-text">{{ _('Створити набір') }}</div>
+  </div>
+  <div class="step-card {% if s2 == 'active' %}active{% endif %}">
+    <div class="nav-icon">
+      <div class="icon-container">2</div>
+    </div>
+    <div class="label-text">{{ _('Додати ресурс') }}</div>
+  </div>
+</div>

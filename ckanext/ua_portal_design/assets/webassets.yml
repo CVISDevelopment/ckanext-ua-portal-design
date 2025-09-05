@@ -1,0 +1,43 @@
+# UA Portal Design Asset Bundles
+# Modular structure for maintainable assets
+
+# Base styles - loaded on all pages
+ua-portal-design-base:
+  filters: scss, cssmin
+  output: ua_portal_design/%(version)s_base.css
+  contents:
+    - scss/_tokens.scss
+    - scss/_mixins.scss
+    - scss/base/header.scss
+    - scss/components/buttons.scss
+    - scss/components/forms.scss
+
+# Main combined bundle (for compatibility)
+ua-portal-design:
+  filters: scss, cssmin
+  output: ua_portal_design/%(version)s_ua_portal_design.css
+  contents:
+    - scss/ua_portal_design.scss
+
+# Page-specific bundles
+ua-portal-design-dataset:
+  filters: scss, cssmin
+  output: ua_portal_design/%(version)s_dataset.css
+  contents:
+    - scss/_tokens.scss
+    - scss/_mixins.scss
+    - scss/components/stages.scss
+    - scss/pages/dataset_new.scss
+
+# JavaScript bundles
+ua-portal-design-js:
+  filters: jsmin
+  output: ua_portal_design/%(version)s_main.js
+  contents:
+    - js/main.js
+
+ua-portal-design-dataset-js:
+  filters: jsmin
+  output: ua_portal_design/%(version)s_dataset.js
+  contents:
+    - js/modules/dataset_new.js

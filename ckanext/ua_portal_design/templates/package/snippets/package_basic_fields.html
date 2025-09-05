@@ -1,0 +1,112 @@
+{# -*- coding: utf-8 -*- #}
+{% import 'macros/form.html' as form %}
+
+{% set default_group_type = h.default_group_type('organization') %}
+
+{% block package_basic_fields_title %}
+  <div class="form-group">
+    <label class="form-label" for="field-title">Назва</label>
+    <input id="field-title" name="title" type="text" class="form-control" placeholder="Введіть назву" value="{{ data.title or '' }}" data-module="slug-preview-target" />
+    {% if errors.title %}<span class="error-block">{{ errors.title }}</span>{% endif %}
+  </div>
+{% endblock %}
+
+{% block package_basic_fields_url %}
+  {# Ідентифікатор (name) генерується автоматично зі значення назви #}
+  {% set domain = h.url_for('dataset.read', id='', qualified=true) %}
+  {% set domain = domain|replace("http://", "")|replace("https://", "") %}
+  <input type="hidden" name="name" id="field-name" value="{{ data.name or '' }}" data-module="slug-preview-slug" data-module-prefix="{{ domain }}" data-module-placeholder="<dataset>" />
+{% endblock %}
+
+{% block package_basic_fields_custom %}
+  <div class="form-group">
+    <label class="form-label" for="field-responsible-person">Відповідальна особа</label>
+    <input id="field-responsible-person" name="responsible_person" type="text" class="form-control" value="{{ data.responsible_person or '' }}" />
+    {% if errors.responsible_person %}<span class="error-block">{{ errors.responsible_person }}</span>{% endif %}
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="field-collection-basis">Підстава збору та призначення</label>
+    <input id="field-collection-basis" name="collection_basis" type="text" class="form-control" maxlength="500" value="{{ data.collection_basis or '' }}" />
+    {% if errors.collection_basis %}<span class="error-block">{{ errors.collection_basis }}</span>{% endif %}
+    <small class="form-text text-muted">Максимальна довжина: 500 символів. Мінімальна довжина: 50 символів</small>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="field-language">Мова1</label>
+    <select id="field-language" name="language" class="form-control">
+      <option value="">-- Оберіть мову --</option>
+      <option value="uk" {% if data.language == 'uk' %}selected{% endif %}>Українська</option>
+      <option value="en" {% if data.language == 'en' %}selected{% endif %}>Англійська</option>
+    </select>
+    {% if errors.language %}<span class="error-block">{{ errors.language }}</span>{% endif %}
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="field-update-frequency">Період оновлення</label>
+    <select id="field-update-frequency" name="update_frequency" class="form-control">
+      <option value="">-- Оберіть період --</option>
+      <option value="real_time" {% if data.update_frequency == 'real_time' %}selected{% endif %}>У реальному часі</option>
+      <option value="daily" {% if data.update_frequency == 'daily' %}selected{% endif %}>Щодня</option>
+      <option value="weekly" {% if data.update_frequency == 'weekly' %}selected{% endif %}>Щотижня</option>
+      <option value="monthly" {% if data.update_frequency == 'monthly' %}selected{% endif %}>Щомісяця</option>
+      <option value="quarterly" {% if data.update_frequency == 'quarterly' %}selected{% endif %}>Щокварталу</option>
+      <option value="annually" {% if data.update_frequency == 'annually' %}selected{% endif %}>Щороку</option>
+      <option value="irregular" {% if data.update_frequency == 'irregular' %}selected{% endif %}>Нерегулярно</option>
+    </select>
+    {% if errors.update_frequency %}<span class="error-block">{{ errors.update_frequency }}</span>{% endif %}
+  </div>
+{% endblock %}
+
+{% block package_basic_fields_description %}
+  <div class="form-group">
+    <label class="form-label" for="field-notes">Опис</label>
+    <textarea id="field-notes" name="notes" class="form-control" rows="6" placeholder="Вміст">{{ data.notes or '' }}</textarea>
+    {% if errors.notes %}<span class="error-block">{{ errors.notes }}</span>{% endif %}
+    <small class="form-text text-muted">Максимальна довжина: 4000 символів</small>
+  </div>
+{% endblock %}
+
+{% block package_basic_fields_owner %}{% endblock %}
+
+{% block package_basic_fields_responsible_person %}{% endblock %}
+
+{% block package_basic_fields_tags %}
+  <div class="form-group">
+    <label class="form-label" for="field-tags">Ключові слова</label>
+    <input id="field-tags" name="tag_string" type="text" class="form-control" value="{{ data.tag_string or '' }}" placeholder="Наприклад: відкриті дані, освіта" />
+    {% if errors.tag_string %}<span class="error-block">{{ errors.tag_string }}</span>{% endif %}
+    <small class="form-text text-muted">Максимальна довжина: 100 символів. Мінімальна довжина: 3 символи</small>
+  </div>
+{% endblock %}
+
+{% block package_basic_fields_license %}{% endblock %}
+
+{% block package_basic_fields_org %}
+  {# Організація може підставлятися бекендом; за потреби зробити нередагованою #}
+  {% set organizations_available = h.organizations_available('create_dataset') %}
+  {% if organizations_available %}
+    {% set existing_org = data.owner_org or data.group_id %}
+    {% set selected_org = existing_org or (organizations_available and organizations_available[0].id) %}
+    <input type="hidden" name="owner_org" value="{{ selected_org }}" />
+  {% else %}
+    {# Якщо немає організацій, гарантуємо приватність за замовчуванням #}
+    <input type="hidden" name="private" value="True" />
+  {% endif %}
+  <input type="hidden" name="state" value="{{ data.get('state', 'active') }}" />
+{% endblock %}
+
+{# Override visibility selector: default to Private, normal-weight label #}
+{% block package_metadata_fields_visibility %}
+  <div class="form-group control-medium">
+    <label for="field-private" class="form-label" style="font-weight: normal;">{{ _('Visibility') }}</label>
+    <div class="controls">
+      {# Гарантовано відправляємо булеве значення навіть якщо select буде disabled #}
+      <input type="hidden" name="private" value="True" />
+      <select id="field-private" name="private" class="form-control">
+        <option value="True" {% if data.private is none or (data.private|string) in ['', 'True', 'true'] %}selected="selected"{% endif %}>{{ _('Private') }}</option>
+        <option value="False" {% if data.private is not none and ((data.private|string) == 'False' or (data.private|string) == 'false') %}selected="selected"{% endif %}>{{ _('Public') }}</option>
+      </select>
+    </div>
+  </div>
+{% endblock %}

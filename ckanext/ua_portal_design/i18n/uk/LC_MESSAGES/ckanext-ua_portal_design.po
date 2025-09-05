@@ -1,0 +1,103 @@
+# Ukrainian translations for ua_portal_design.
+msgid ""
+msgstr ""
+"Project-Id-Version: ckanext-ua_portal_design\n"
+"POT-Creation-Date: 2025-08-18 00:00+0000\n"
+"PO-Revision-Date: 2025-08-18 00:00+0000\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n%10==1 && n%100!=11 ? 0 : 1);\n"
+
+# Labels
+msgid "Title"
+msgstr "Назва"
+
+msgid "Identifier"
+msgstr "Ідентифікатор"
+
+msgid "Description"
+msgstr "Опис"
+
+msgid "Organization"
+msgstr "Розпорядник"
+
+msgid "Responsible person"
+msgstr "Відповідальна особа"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Public"
+msgstr "Загальнодоступний"
+
+msgid "Private"
+msgstr "Приватний"
+
+msgid "Collection basis"
+msgstr "Підстава збору та призначення"
+
+msgid "Language"
+msgstr "Мова2"
+
+msgid "Ukrainian"
+msgstr "Українська"
+
+msgid "English"
+msgstr "Англійська"
+
+msgid "Update frequency"
+msgstr "Період оновлення"
+
+msgid "Real-time"
+msgstr "У реальному часі"
+
+msgid "Daily"
+msgstr "Щодня"
+
+msgid "Weekly"
+msgstr "Щотижня"
+
+msgid "Monthly"
+msgstr "Щомісяця"
+
+msgid "Quarterly"
+msgstr "Щокварталу"
+
+msgid "Annually"
+msgstr "Щороку"
+
+msgid "Irregularly"
+msgstr "Нерегулярно"
+
+msgid "Keywords"
+msgstr "Ключові слова"
+
+msgid "URL"
+msgstr "URL"
+
+# UI snippets
+msgid "Max length: 4000"
+msgstr "Максимальна довжина: 4000 символів"
+
+msgid "Max: 500, Min: 50"
+msgstr "Максимальна довжина: 500 символів. Мінімальна довжина: 50 символів"
+
+msgid "-- Choose language --"
+msgstr "-- Оберіть мову --"
+
+msgid "-- Choose period --"
+msgstr "-- Оберіть період --"
+
+msgid "e.g. open data, education"
+msgstr "Наприклад: відкриті дані, освіта"
+
+msgid "Save dataset"
+msgstr "Зберегти набір даних"
+
+msgid "Continue: Add resource"
+msgstr "Продовжити: Додати ресурс"
+
+
+

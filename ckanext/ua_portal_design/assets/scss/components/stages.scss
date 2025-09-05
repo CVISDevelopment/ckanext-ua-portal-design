@@ -1,0 +1,223 @@
+// UA Portal Design Stage Components
+// Progress indicators for multi-step processes
+
+.dataset-creation-steps {
+  display: flex;
+  flex-direction: column;
+  gap: $ua-space-sm;
+
+  .step-card {
+    display: flex;
+    align-items: center;
+    gap: $ua-space-sm;
+    width: 100%;
+    height: 52px;
+    background: $ua-background;
+    border-radius: $ua-radius-md;
+    box-shadow: $ua-shadow;
+    border: 1px solid transparent;
+    padding: $ua-space-lg;
+    transition: all 0.2s ease;
+
+    &.active {
+      border-color: $ua-primary;
+    }
+
+    &:hover {
+      box-shadow: $ua-shadow-lg;
+    }
+  }
+
+  .nav-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .icon-container {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid $ua-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $ua-font-size-xs;
+    line-height: 1;
+    color: $ua-primary;
+    background: $ua-background;
+    transition: all 0.2s ease;
+  }
+
+  .step-card.active .icon-container {
+    background: $ua-primary;
+    color: $ua-background;
+  }
+
+  .step-card.completed .icon-container {
+    background: $ua-success;
+    border-color: $ua-success;
+    color: $ua-background;
+  }
+
+  .label-text {
+    color: $ua-text-primary;
+    font-size: $ua-font-size-base;
+    line-height: $ua-line-height-normal;
+    display: flex;
+    align-items: flex-end;
+    font-weight: $ua-font-weight-normal;
+  }
+}
+
+// Alternative horizontal stage layout
+.stages-horizontal {
+  display: flex;
+  align-items: center;
+  gap: $ua-space-2xl;
+  margin: $ua-space-2xl 0;
+
+  .stage-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    flex: 1;
+
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: calc(100% + #{$ua-space-md});
+      width: $ua-space-2xl;
+      height: 2px;
+      background: $ua-border;
+      z-index: 1;
+    }
+
+    &.active,
+    &.completed {
+      &::after {
+        background: $ua-primary;
+      }
+    }
+
+    .stage-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: $ua-background-subtle;
+      border: 2px solid $ua-border;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: $ua-font-weight-semibold;
+      font-size: $ua-font-size-base;
+      color: $ua-text-muted;
+      margin-bottom: $ua-space-sm;
+      position: relative;
+      z-index: 2;
+    }
+
+    &.active .stage-number {
+      background: $ua-primary;
+      border-color: $ua-primary;
+      color: $ua-background;
+    }
+
+    &.completed .stage-number {
+      background: $ua-success;
+      border-color: $ua-success;
+      color: $ua-background;
+    }
+
+    .stage-title {
+      font-size: $ua-font-size-sm;
+      color: $ua-text-secondary;
+      font-weight: $ua-font-weight-normal;
+    }
+
+    &.active .stage-title {
+      color: $ua-primary;
+      font-weight: $ua-font-weight-medium;
+    }
+
+    &.completed .stage-title {
+      color: $ua-success;
+      font-weight: $ua-font-weight-medium;
+    }
+  }
+}
+
+// Breadcrumb-style stages
+.stages-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: $ua-space-sm;
+  margin: $ua-space-xl 0;
+
+  .stage-item {
+    display: flex;
+    align-items: center;
+    gap: $ua-space-sm;
+    padding: $ua-space-xs $ua-space-md;
+    border-radius: $ua-radius;
+    background: $ua-background-subtle;
+    color: $ua-text-muted;
+    font-size: $ua-font-size-sm;
+
+    &.active {
+      background: $ua-primary;
+      color: $ua-background;
+    }
+
+    &.completed {
+      background: $ua-success;
+      color: $ua-background;
+    }
+
+    &:not(:last-child)::after {
+      content: '›';
+      margin-left: $ua-space-sm;
+      color: $ua-text-muted;
+    }
+  }
+}
+
+// Responsive adjustments
+@include ua-breakpoint-down($ua-breakpoint-sm) {
+  .stages-horizontal {
+    gap: $ua-space-md;
+
+    .stage-item {
+      &:not(:last-child)::after {
+        width: $ua-space-md;
+        left: calc(100% + #{$ua-space-xs});
+      }
+
+      .stage-number {
+        width: 32px;
+        height: 32px;
+        font-size: $ua-font-size-sm;
+      }
+
+      .stage-title {
+        font-size: $ua-font-size-xs;
+      }
+    }
+  }
+
+  .dataset-creation-steps .step-card {
+    height: auto;
+    min-height: 48px;
+    padding: $ua-space-md;
+
+    .label-text {
+      font-size: $ua-font-size-sm;
+    }
+  }
+}

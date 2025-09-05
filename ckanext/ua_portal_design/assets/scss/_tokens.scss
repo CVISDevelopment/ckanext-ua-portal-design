@@ -1,0 +1,87 @@
+// UA Portal Design Tokens
+// Design system variables for consistent styling
+
+// Colors
+$ua-primary: #0350A5;
+$ua-primary-hover: darken($ua-primary, 5%);
+$ua-primary-light: lighten($ua-primary, 10%);
+
+$ua-secondary: #475569;
+$ua-text-primary: #000000;
+$ua-text-secondary: #475569;
+$ua-text-muted: #758DA6;
+
+$ua-border: #CBD5E1;
+$ua-border-light: #E2E8F0;
+$ua-border-dark: #94A3B8;
+
+$ua-background: #FFFFFF;
+$ua-background-subtle: #F8F9FA;
+$ua-background-light: #F1F5F9;
+
+$ua-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+$ua-shadow: 2px 4px 12px rgba(119, 119, 119, 0.11);
+$ua-shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+$ua-success: #28A745;
+$ua-warning: #FFC107;
+$ua-danger: #DC3545;
+$ua-info: #17A2B8;
+
+// Typography
+$ua-font-family: 'Daikon', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$ua-font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+
+$ua-font-size-xs: 12px;
+$ua-font-size-sm: 14px;
+$ua-font-size-base: 16px;
+$ua-font-size-lg: 18px;
+$ua-font-size-xl: 20px;
+$ua-font-size-2xl: 24px;
+
+$ua-font-weight-normal: 400;
+$ua-font-weight-medium: 500;
+$ua-font-weight-semibold: 600;
+$ua-font-weight-bold: 700;
+
+$ua-line-height-tight: 1.2;
+$ua-line-height-normal: 1.4;
+$ua-line-height-relaxed: 1.6;
+
+// Spacing
+$ua-space-xs: 4px;
+$ua-space-sm: 8px;
+$ua-space-md: 12px;
+$ua-space-lg: 16px;
+$ua-space-xl: 20px;
+$ua-space-2xl: 24px;
+$ua-space-3xl: 32px;
+$ua-space-4xl: 40px;
+
+// Border radius
+$ua-radius-sm: 6px;
+$ua-radius: 8px;
+$ua-radius-md: 12px;
+$ua-radius-lg: 16px;
+$ua-radius-xl: 24px;
+$ua-radius-full: 999px;
+
+// Layout
+$ua-container-max-width: 1200px;
+$ua-sidebar-width: 320px;
+$ua-header-height: 69px;
+
+// Breakpoints
+$ua-breakpoint-sm: 576px;
+$ua-breakpoint-md: 768px;
+$ua-breakpoint-lg: 992px;
+$ua-breakpoint-xl: 1200px;
+
+// Z-index scale
+$ua-z-dropdown: 1000;
+$ua-z-sticky: 1020;
+$ua-z-fixed: 1030;
+$ua-z-modal-backdrop: 1040;
+$ua-z-modal: 1050;
+$ua-z-popover: 1060;
+$ua-z-tooltip: 1070;

@@ -1,0 +1,236 @@
+{#
+UA Portal Design Footer
+Ukrainian localized footer for CKAN data portal
+#}
+
+{% block footer %}
+<style>
+/* UA Portal Footer Styles - Inline for immediate loading - v3.0 */
+.ua-portal-footer {
+  background: #061A31;
+  color: #ffffff;
+  padding: 20px 10px;
+  margin-top: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.ua-portal-footer .footer-content {
+  max-width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 0 40px;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  margin-right: 20px;
+  width: 100%;
+  min-height: 64px;
+}
+
+/* Footer Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.footer-logo .logo-icon {
+  width: 53px;
+  height: 64px;
+}
+
+.footer-logo .logo-img {
+  width: 164px;
+  height: 100%;
+  object-fit: contain;
+}
+
+.footer-logo .logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-logo .portal-text {
+  font-family: 'Arial', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 24px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.footer-logo .digital-text {
+  font-family: 'Arial', sans-serif;
+  font-weight: 350;
+  font-size: 13px;
+  line-height: 24px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Footer Links Section */
+.footer-links {
+  display: flex;
+  gap: 40px;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 200px;
+  max-width: 250px;
+}
+
+.footer-section-title {
+  font-family: 'Arial', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.footer-section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section-list li {
+  margin: 0;
+}
+
+.footer-section-list a {
+  font-family: 'Arial', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 140%;
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footer-section-list a:hover {
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+.footer-section-list .portal-link {
+  text-decoration: underline;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+  text-align: center;
+}
+
+.footer-copyright {
+  font-family: 'Arial', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 140%;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Responsive Footer */
+@media (max-width: 1024px) {
+  .ua-portal-footer {
+    padding: 20px 10px;
+  }
+  
+  .footer-main {
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .footer-logo .logo-icon {
+    width: 120px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ua-portal-footer {
+    padding: 15px 10px;
+  }
+  
+  .footer-logo .logo-icon {
+    width: 170px;
+    height: 64px;
+  }
+}
+</style>
+
+<footer class="ua-portal-footer">
+  <div class="footer-content">
+    <div class="footer-main">
+      {# Footer Logo #}
+      <div class="footer-logo">
+        <div class="logo-icon">
+          <img src="/ua_portal_design/images/logo_footer.png" alt="Портал даних України" class="logo-img">
+        </div>
+      </div>
+
+      {# Footer Links #}
+      <div class="footer-links">
+        {# Useful Links #}
+        <div class="footer-section">
+          <h4 class="footer-section-title">Корисні посилання</h4>
+          <ul class="footer-section-list">
+            <li>
+              <a href="{{ h.url_for('dataset.search') }}">Усі дані</a>
+            </li>
+            <li>
+              <a href="{{ h.url_for('organization.index') }}">Організації</a>
+            </li>
+            <li>
+              <a href="{{ h.url_for('home.about') }}">Новини</a>
+            </li>
+          </ul>
+        </div>
+
+        {# Contacts #}
+        <div class="footer-section">
+          <h4 class="footer-section-title">Контакти</h4>
+          <ul class="footer-section-list">
+            <li>
+              <a href="tel:+380000000000">(000) 000-00-00</a>
+            </li>
+            <li>
+              <a href="mailto:example@example.com">e-mail:example@mail.com</a>
+            </li>
+            <li>
+              <a href="https://kyiv.digital" class="portal-link" target="_blank">Перейти на портал КМДА</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+{% endblock %}

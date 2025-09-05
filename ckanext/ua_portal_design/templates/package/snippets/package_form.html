@@ -1,0 +1,47 @@
+{# -*- coding: utf-8 -*- #}
+{% import 'macros/form.html' as form %}
+{% set action = g.form_action or '' %}
+
+{# This provides a full page that renders a form for adding a dataset. It can
+then itself be extended to add/remove blocks of functionality. #}
+<div class="dataset-form-wrapper">
+  <form id="dataset-edit" method="post" action="{{ action }}" data-module="basic-form" novalidate>
+    {{ h.csrf_input() }}
+    
+    <input type="hidden" name="_ckan_phase" value="dataset_new_1" />
+    {# pkg_name used in 3 stage edit #}
+    <input type="hidden" name="pkg_name" value="{{ data.id }}" />
+    {% block errors %}{{ form.errors(error_summary) }}{% endblock %}
+
+  {% block basic_fields %}
+    {# Use custom basic fields that only render Title and Description #}
+    {% snippet 'package/snippets/package_basic_fields.html', data=data, errors=errors %}
+  {% endblock %}
+
+  {% block metadata_fields %}{% endblock %}
+
+    {% block form_actions %}
+      <div class="dataset-form-actions">
+        {% block disclaimer %}
+          <div class="disclaimer-text">Максимальна довжина: 4000 символів</div>
+        {% endblock %}
+        <div class="form-buttons">
+          {% block delete_button %}
+            <button type="submit" name="save" value="true" class="btn btn-outline-primary-pill btn-cancel">Зберегти набір даних</button>
+          {% endblock %}
+          {% block save_button %}
+            <button class="btn btn-primary-pill btn-continue" type="submit" name="save">
+              {%- block save_button_text -%}
+                {%- if form_style == 'edit' -%}
+                  {{ h.humanize_entity_type('package', pkg_dict.type, 'update label') or _('Update Dataset') }}
+                {%- else -%}
+                  Продовжити: Додати ресурс
+                {%- endif -%}
+              {%- endblock -%}
+            </button>
+          {% endblock %}
+        </div>
+      </div>
+    {% endblock %}
+  </form>
+</div>

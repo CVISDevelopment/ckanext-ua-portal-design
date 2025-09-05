@@ -1,0 +1,692 @@
+{#
+UA Portal Design Header
+Ukrainian localized header for CKAN data portal
+#}
+
+{% block header_wrapper %}
+<style>
+/* UA Portal Header Styles - Inline for immediate loading - v6.0 */
+.ua-portal-header {
+  background: #ffffff;
+  color: black;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  height: 69px;
+  position: relative;
+  margin: 0;
+  left: 0;
+  right: 0;
+}
+
+
+
+.ua-portal-header .header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 45px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 20px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-logo .logo-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: rgb(0, 0, 0);
+  transition: opacity 0.2s ease;
+}
+
+.header-logo .logo-link:hover {
+  opacity: 0.9;
+  text-decoration: none;
+  color: white;
+}
+
+.header-logo .logo-icon {
+  width: 105px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-logo .logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+.header-logo .portal-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.header-logo .data-text {
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+.header-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.header-nav .nav-list {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header-nav .nav-link {
+  color: rgba(0, 0, 0, 0.9);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.header-nav .nav-link:hover {
+  color: rgb(0, 0, 0);
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.header-nav .nav-link.active {
+  color: rgb(0, 0, 0);
+  background-color: rgba(248, 248, 248, 0.225);
+  font-weight: 600;
+}
+
+.header-nav .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background-color: #322e16b1;
+  border-radius: 1px;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-user .user-menu {
+  position: relative;
+}
+
+.header-user .user-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.header-user .user-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header-user .user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.header-user .avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-user .avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.header-user .user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.header-user .user-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.header-user .user-role {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.header-user .dropdown-arrow {
+  transition: transform 0.2s ease;
+}
+
+.header-user .user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e9ecef;
+  min-width: 200px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+}
+
+.header-user .user-dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.header-user .dropdown-menu {
+  padding: 8px 0;
+}
+
+.header-user .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #495057;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.header-user .dropdown-item:hover {
+  background-color: #f8f9fa;
+  text-decoration: none;
+  color: #495057;
+}
+
+.header-user .dropdown-item svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+
+.header-user .dropdown-item.logout {
+  color: #dc3545;
+}
+
+.header-user .dropdown-item.logout:hover {
+  background-color: #fff5f5;
+  color: #dc3545;
+}
+
+.header-user .dropdown-divider {
+  height: 1px;
+  background-color: #e9ecef;
+  margin: 8px 0;
+}
+
+/* Hide standard CKAN header elements */
+.account-masthead {
+  display: none !important;
+}
+
+.masthead {
+  display: none !important;
+}
+
+/* Hide any other CKAN header spacing elements */
+.header-image {
+  display: none !important;
+}
+
+.navbar {
+  margin-bottom: 0 !important;
+}
+
+/* Remove any default CKAN spacing */
+.site-header {
+  margin-bottom: 0 !important;
+}
+
+/* Breadcrumb styles */
+.toolbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e1e5e9;
+  padding: 14px 0;
+  margin: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  min-height: auto;
+  border-top: none;
+}
+
+.toolbar .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.breadcrumb {
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.breadcrumb > li {
+  display: inline-flex;
+  align-items: center;
+  color: #495057;
+}
+
+.breadcrumb > li + li:before {
+  content: "/";
+  color: #adb5bd;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 300;
+}
+
+.breadcrumb > li > a {
+  color: #6c757d;
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 400;
+}
+
+.breadcrumb > li > a:hover {
+  color: #495057;
+  background-color: #f8f9fa;
+  text-decoration: none;
+}
+
+.breadcrumb > li.active {
+  color: #212529;
+  font-weight: 500;
+  padding: 4px 8px;
+}
+
+/* Home icon for first breadcrumb item */
+.breadcrumb > li:first-child > a {
+  padding-left: 0;
+}
+
+/* Hide duplicate home icons and improve breadcrumb display */
+.breadcrumb .fa-home {
+  display: none;
+}
+
+.breadcrumb i.fa {
+  display: none;
+}
+
+/* Hide any icon elements in breadcrumb */
+.breadcrumb .icon {
+  display: none;
+}
+
+/* Ensure breadcrumb links look clean */
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Add custom home icon for first breadcrumb */
+.breadcrumb > li:first-child > a:before {
+  content: "🏠";
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+/* Make breadcrumb container blend with header - remove gaps completely */
+.ua-portal-header + .toolbar {
+  border-top: none;
+  margin-top: 0;
+  /* padding-top: 14px; */
+}
+
+/* Remove any gaps between header and content */
+.ua-portal-header {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+/* Ensure no spacing issues */
+.toolbar {
+  margin-top: 0;
+}
+
+/* Remove any potential spacing from CKAN elements */
+.page-header {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.content-header {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Responsive breadcrumb */
+@media (max-width: 768px) {
+  .toolbar {
+    padding: 12px 0;
+  }
+  
+  .breadcrumb {
+    font-size: 13px;
+  }
+  
+  .breadcrumb > li + li:before {
+    padding: 0 6px;
+  }
+}
+
+/* General page improvements */
+.main {
+  margin-top: 0;
+}
+
+/* Set white background for entire page and sticky footer layout */
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure no container margins affect header */
+.container {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Ensure wrapper starts immediately after toolbar */
+.wrapper {
+  margin-top: 0;
+  background: #ffffff !important;
+  padding-top: 0;
+}
+
+/* Main content container */
+.main .container,
+.wrapper .container {
+  background: #ffffff;
+}
+
+/* Header container */
+.ua-portal-header .container {
+  background: transparent;
+}
+
+/* Override any gray backgrounds */
+.main {
+  background: #ffffff !important;
+}
+
+/* Remove all default CKAN backgrounds */
+html {
+  background: #ffffff !important;
+}
+
+/* Content wrapper improvements - override with white background */
+.wrapper {
+  background: #ffffff !important;
+  flex: 1;
+  padding: 0;
+  margin: 0;
+}
+
+.wrapper.no-nav {
+  padding: 0;
+}
+
+/* Module styling improvements */
+.module {
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.module-content {
+  padding: 24px;
+}
+
+.module-heading {
+  background: #f8f9fa;
+  border-bottom: 1px solid #e1e5e9;
+  padding: 16px 24px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #495057;
+}
+
+/* Form styling improvements */
+.form-control {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  outline: none;
+}
+
+/* Button improvements */
+.btn {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 8px 16px;
+  font-size: 14px;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-primary {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ua-portal-header .header-content {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding: 12px 0;
+  }
+  
+  .header-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 12px;
+  }
+  
+  .header-nav .nav-list {
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .header-user .user-info {
+    display: none;
+  }
+}
+</style>
+
+<header class="ua-portal-header">
+  <div class="container">
+    <div class="header-content">
+      {# Logo section #}
+      <div class="header-logo">
+        <a href="{{ h.url_for('home.index') }}" class="logo-link">
+          <div class="logo-icon">
+            <img src="/ua_portal_design/images/logo.png" alt="Портал даних України" class="logo-img">
+          </div>
+        </a>
+      </div>
+
+      {# Navigation menu #}
+      <nav class="header-nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="{{ h.url_for('home.index') }}" class="nav-link {% if request.endpoint == 'home.index' %}active{% endif %}">
+              Головна
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ h.url_for('home.about') }}" class="nav-link {% if request.endpoint == 'home.about' %}active{% endif %}">
+              Про портал
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ h.url_for('dataset.search') }}" class="nav-link {% if request.endpoint in ['dataset.search', 'dataset.read'] %}active{% endif %}">
+              Набори даних
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ h.url_for('organization.index') }}" class="nav-link {% if request.endpoint in ['organization.index', 'organization.read'] %}active{% endif %}">
+              Організації
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ h.url_for('group.index') }}" class="nav-link {% if request.endpoint in ['group.index', 'group.read'] %}active{% endif %}">
+              Групи
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      {# User menu #}
+      <div class="header-user">
+        {% if c.userobj %}
+          <div class="user-menu">
+            <button class="user-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <div class="user-avatar">
+                {% if c.userobj.image_url %}
+                  <img src="{{ c.userobj.image_url }}" alt="{{ c.userobj.display_name }}" class="avatar-img">
+                {% else %}
+                  <div class="avatar-placeholder">
+                    {{ c.userobj.display_name[0].upper() if c.userobj.display_name else 'У' }}
+                  </div>
+                {% endif %}
+              </div>
+              <div class="user-info">
+                <span class="user-name">{{ c.userobj.display_name or c.userobj.name }}</span>
+                <span class="user-role">{{ _('Модератор') if c.userobj.sysadmin else _('Користувач') }}</span>
+              </div>
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            
+            <div class="user-dropdown">
+              <div class="dropdown-menu">
+                <a href="{{ h.url_for('user.read', id=c.userobj.name) }}" class="dropdown-item">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 8C10.2091 8 12 6.20914 12 4C12 1.79086 10.2091 0 8 0C5.79086 0 4 1.79086 4 4C4 6.20914 5.79086 8 8 8Z" fill="currentColor"/>
+                    <path d="M8 10C3.58172 10 0 13.5817 0 18H16C16 13.5817 12.4183 10 8 10Z" fill="currentColor"/>
+                  </svg>
+                  Мій профіль
+                </a>
+                {% if c.userobj.sysadmin %}
+                  <a href="{{ h.url_for('admin.index') }}" class="dropdown-item">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M8 1C4.134 1 1 4.134 1 8s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zM8 14c-3.309 0-6-2.691-6-6s2.691-6 6-6 6 2.691 6 6-2.691 6-6 6z" fill="currentColor"/>
+                      <path d="M8 4C6.895 4 6 4.895 6 6h1c0-.551.449-1 1-1s1 .449 1 1c0 .551-.449 1-1 1v1c1.105 0 2-.895 2-2s-.895-2-2-2z" fill="currentColor"/>
+                      <circle cx="8" cy="11" r="1" fill="currentColor"/>
+                    </svg>
+                    Адміністрування
+                  </a>
+                {% endif %}
+                <a href="{{ h.url_for('dashboard.datasets') }}" class="dropdown-item">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 3h12v10H2V3zm1 1v8h10V4H3z" fill="currentColor"/>
+                    <path d="M5 6h6v1H5V6zm0 2h6v1H5V8zm0 2h4v1H5v-1z" fill="currentColor"/>
+                  </svg>
+                  Мої набори даних
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="{{ h.url_for('user.logout') }}" class="dropdown-item logout">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 14H3a1 1 0 01-1-1V3a1 1 0 011-1h3M11 11l3-3-3-3M14 8H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  </svg>
+                  Вийти
+                </a>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div class="auth-links">
+            <a href="{{ h.url_for('user.login') }}" class="auth-link login-link">Увійти</a>
+            <a href="{{ h.url_for('user.register') }}" class="auth-link register-link">Зареєструватися</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+{% endblock %}

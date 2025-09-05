@@ -1,0 +1,348 @@
+// UA Portal Design Header Styles
+// Clean, white header with dark navigation
+
+.ua-portal-header {
+  background: $ua-background;
+  color: $ua-text-primary;
+  border-bottom: 1px solid $ua-border-light;
+  box-shadow: $ua-shadow-sm;
+  position: sticky;
+  top: 0;
+  z-index: $ua-z-sticky;
+
+  .container {
+    width: 100%;
+    max-width: $ua-container-max-width;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .header-content {
+    @include ua-flex-between;
+    height: $ua-header-height;
+    gap: $ua-space-xl;
+    padding: 0 $ua-space-lg;
+  }
+}
+
+// Logo section
+.header-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: $ua-space-md;
+    text-decoration: none;
+    color: $ua-text-primary;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+      text-decoration: none;
+      color: $ua-text-primary;
+    }
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: $ua-line-height-tight;
+
+    .portal-text {
+      font-size: $ua-font-size-lg;
+      font-weight: $ua-font-weight-bold;
+      letter-spacing: 0.5px;
+      color: $ua-text-secondary;
+    }
+
+    .data-text {
+      font-size: $ua-font-size-xs;
+      font-weight: $ua-font-weight-normal;
+      opacity: 0.8;
+      letter-spacing: 0.5px;
+      color: $ua-text-secondary;
+    }
+  }
+}
+
+// Navigation menu
+.header-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: $ua-space-3xl;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-item {
+    .nav-link {
+      color: $ua-text-primary;
+      text-decoration: none;
+      font-size: $ua-font-size-base;
+      font-weight: $ua-font-weight-normal;
+      padding: $ua-space-sm $ua-space-md;
+      border-radius: $ua-radius-sm;
+      transition: all 0.2s ease;
+      position: relative;
+
+      &:hover {
+        color: $ua-text-primary;
+        background-color: $ua-background-subtle;
+        text-decoration: none;
+      }
+
+      &.active {
+        color: $ua-text-primary;
+        background-color: $ua-background-subtle;
+        font-weight: $ua-font-weight-medium;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 20px;
+          height: 2px;
+          background-color: $ua-primary;
+          border-radius: 1px;
+        }
+      }
+    }
+  }
+}
+
+// User menu
+.header-user {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  .auth-links {
+    display: flex;
+    align-items: center;
+    gap: $ua-space-lg;
+
+    .auth-link {
+      color: $ua-text-primary;
+      text-decoration: none;
+      font-size: $ua-font-size-sm;
+      font-weight: $ua-font-weight-medium;
+      padding: $ua-space-sm $ua-space-lg;
+      border-radius: $ua-radius-full;
+      transition: all 0.2s ease;
+
+      &.login-link {
+        &:hover {
+          background-color: $ua-background-subtle;
+          color: $ua-text-primary;
+          text-decoration: none;
+        }
+      }
+
+      &.register-link {
+        background-color: $ua-background-light;
+        border: 1px solid $ua-border;
+
+        &:hover {
+          background-color: $ua-background-subtle;
+          border-color: $ua-border-dark;
+          color: $ua-text-primary;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+
+  .user-menu {
+    position: relative;
+
+    .user-toggle {
+      @include ua-flex-center;
+      gap: $ua-space-md;
+      background: none;
+      border: none;
+      color: $ua-text-primary;
+      cursor: pointer;
+      padding: $ua-space-sm $ua-space-md;
+      border-radius: $ua-radius;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: $ua-background-subtle;
+      }
+
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba($ua-primary, 0.25);
+      }
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid $ua-border;
+
+      .avatar-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .avatar-placeholder {
+        width: 100%;
+        height: 100%;
+        background-color: $ua-background-light;
+        @include ua-flex-center;
+        font-weight: $ua-font-weight-semibold;
+        font-size: $ua-font-size-sm;
+        color: $ua-text-secondary;
+      }
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: $ua-line-height-tight;
+
+      .user-name {
+        font-size: $ua-font-size-sm;
+        font-weight: $ua-font-weight-semibold;
+        color: $ua-text-primary;
+      }
+
+      .user-role {
+        font-size: $ua-font-size-xs;
+        color: $ua-text-secondary;
+      }
+    }
+
+    .dropdown-arrow {
+      transition: transform 0.2s ease;
+      color: $ua-text-secondary;
+    }
+
+    &[aria-expanded="true"] .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .user-dropdown {
+      @include ua-fade-in;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: $ua-space-sm;
+      background: $ua-background;
+      border-radius: $ua-radius;
+      box-shadow: $ua-shadow-lg;
+      border: 1px solid $ua-border-light;
+      min-width: 200px;
+      z-index: $ua-z-dropdown;
+
+      .dropdown-menu {
+        padding: $ua-space-sm 0;
+
+        .dropdown-item {
+          display: flex;
+          align-items: center;
+          gap: $ua-space-md;
+          padding: $ua-space-md $ua-space-xl;
+          color: $ua-text-secondary;
+          text-decoration: none;
+          font-size: $ua-font-size-sm;
+          transition: background-color 0.2s ease;
+
+          &:hover {
+            background-color: $ua-background-subtle;
+            text-decoration: none;
+            color: $ua-text-secondary;
+          }
+
+          svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+          }
+
+          &.logout {
+            color: $ua-danger;
+
+            &:hover {
+              background-color: rgba($ua-danger, 0.05);
+              color: $ua-danger;
+            }
+          }
+        }
+
+        .dropdown-divider {
+          height: 1px;
+          background-color: $ua-border-light;
+          margin: $ua-space-sm 0;
+        }
+      }
+    }
+  }
+}
+
+// Responsive behavior
+@include ua-breakpoint-down($ua-breakpoint-md) {
+  .ua-portal-header {
+    .header-content {
+      flex-wrap: wrap;
+      min-height: auto;
+      padding: $ua-space-md $ua-space-xl;
+    }
+
+    .header-nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-top: $ua-space-md;
+
+      .nav-list {
+        justify-content: center;
+        gap: $ua-space-xl;
+        flex-wrap: wrap;
+      }
+    }
+
+    .header-logo .logo-text {
+      .portal-text {
+        font-size: $ua-font-size-base;
+      }
+
+      .data-text {
+        font-size: 11px;
+      }
+    }
+
+    .header-user .user-menu .user-info {
+      display: none;
+    }
+  }
+}

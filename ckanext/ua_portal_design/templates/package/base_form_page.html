@@ -1,0 +1,47 @@
+{% extends "package/edit_base.html" %}
+
+{# Remove default page sidebar completely #}
+{% block secondary %}{% endblock %}
+
+{% block primary %}
+  <div class="primary col-md-12 col-xs-12" role="main">
+    <div class="ua-dataset-create">
+      <style>
+      .ua-dataset-create .dataset-create-layout{display:flex;flex-direction:row;align-items:flex-start;padding:0;gap:24px}
+      .ua-dataset-create .dataset-sidebar{width:320px;flex:0 0 320px;background:#fff;padding:14px 28px;display:flex;flex-direction:column;gap:8px}
+      .ua-dataset-create .dataset-creation-steps{display:flex;flex-direction:column;gap:8px}
+      .ua-dataset-create .step-card{display:flex;align-items:center;gap:8px;width:100%;height:52px;background:#fff;border-radius:12px;box-shadow:2px 4px 12px rgba(119,119,119,.11);border:1px solid transparent;padding:16px}
+      .ua-dataset-create .step-card.active{border-color:#0350A5}
+      .ua-dataset-create .nav-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+      .ua-dataset-create .icon-container{width:24px;height:24px;border-radius:500px;border:1px solid #0350A5;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:17px;color:#0350A5}
+      .ua-dataset-create .step-card.active .icon-container{background:#0350A5;color:#fff}
+      .ua-dataset-create .label-text{color:#000;font-size:16px;line-height:1.4;display:flex;align-items:flex-end}
+      .ua-dataset-create .dataset-main{flex:1;display:flex;flex-direction:column;align-items:flex-end;padding:20px 40px 40px 0}
+      .ua-dataset-create .dataset-form-card{width:100%;background:#fff;border:1px solid #E2E8F0;border-radius:24px;box-shadow:2px 4px 12px rgba(119,119,119,.11);padding:24px}
+      </style>
+      <div class="dataset-create-layout">
+        <aside class="dataset-sidebar">
+          {% block sidebar_content %}
+            {% if form_style != 'edit' %}
+              <div class="dataset-stages-sidebar">
+                {% snippet 'package/snippets/stages.html', stages=stage, dataset_type=dataset_type %}
+              </div>
+            {% endif %}
+          {% endblock %}
+        </aside>
+        <main class="dataset-main">
+          <div class="dataset-form-card">
+            {% block page_header %}{% endblock %}
+            {% block primary_content_inner %}
+              {% block form %}
+                {{- h.snippet(form_snippet, pkg_dict=pkg_dict, **form_vars) -}}
+              {% endblock %}
+            {% endblock %}
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block secondary_content %}{% endblock %}

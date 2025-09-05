@@ -1,0 +1,95 @@
+{% ckan_extends %}
+
+{# Прибрати дубльований блок покроковості на формі додавання ресурсу #}
+{% block stages %}{% endblock %}
+
+{% block basic_fields_name %}
+  <div class="form-group">
+    <label class="form-label" for="field-name">Resource name</label>
+    <input id="field-name" name="name" type="text" class="form-control" maxlength="500" value="{{ data.name or '' }}" />
+    {% if errors.name %}<span class="error-block">{{ errors.name }}</span>{% endif %}
+  </div>
+{% endblock %}
+
+{% block basic_fields_description %}
+  <div class="form-group">
+    <label class="form-label" for="field-description">Resource description</label>
+    <textarea id="field-description" name="description" class="form-control" rows="6">{{ data.description or '' }}</textarea>
+    {% if errors.description %}<span class="error-block">{{ errors.description }}</span>{% endif %}
+    <small class="form-text text-muted">Мінімальна довжина: 10, Максимальна довжина: 4000</small>
+  </div>
+{% endblock %}
+
+{# Замінюємо поле Формат на випадаючий список замість автопідбору #}
+{% block basic_fields_format %}
+  <div class="form-group">
+    <label class="form-label" for="field-format">Формат</label>
+    <div class="controls">
+      <select id="field-format" name="format" class="form-control">
+        <option value="">-- Оберіть формат --</option>
+        {% for fmt in ['CSV','XLSX','JSON','XML','PDF','HTML','ZIP','SHP','GEOJSON','API','OTHER'] %}
+          <option value="{{ fmt }}" {% if (data.format or '')|upper == fmt %}selected{% endif %}>{{ fmt }}</option>
+        {% endfor %}
+      </select>
+      <small class="form-text text-muted">Може проставлятися автоматично, можна обрати вручну</small>
+    </div>
+  </div>
+{% endblock %}
+
+{# Додаємо додаткові поля в кінець базового блоку #}
+{% block basic_fields %}
+  {{ super() }}
+  <div class="form-group">
+    <label class="form-label" for="field-api">API</label>
+    <div class="controls">
+      <input id="field-api" name="api" type="checkbox" value="true" {% if data.api in ['true', true, 'True', 'on', '1'] %}checked{% endif %} />
+      <small class="form-text text-muted">так/ні</small>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="field-data-period">Період даних</label>
+    <div class="controls">
+      <select id="field-data-period" name="data_period" class="form-control">
+        <option value="">-- Оберіть період --</option>
+        <option value="real_time" {% if data.data_period=='real_time' %}selected{% endif %}>У реальному часі</option>
+        <option value="daily" {% if data.data_period=='daily' %}selected{% endif %}>Щодня</option>
+        <option value="weekly" {% if data.data_period=='weekly' %}selected{% endif %}>Щотижня</option>
+        <option value="monthly" {% if data.data_period=='monthly' %}selected{% endif %}>Щомісяця</option>
+        <option value="quarterly" {% if data.data_period=='quarterly' %}selected{% endif %}>Щокварталу</option>
+        <option value="annually" {% if data.data_period=='annually' %}selected{% endif %}>Щороку</option>
+        <option value="irregular" {% if data.data_period=='irregular' %}selected{% endif %}>Нерегулярно</option>
+      </select>
+      <small class="form-text text-muted">Вибір значення з довідника</small>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="field-source">Джерело</label>
+    <input id="field-source" name="source" type="text" class="form-control" value="{{ data.source or '' }}" maxlength="500" />
+    <small class="form-text text-muted">Мінімальна довжина: 10, Максимальна довжина: 500</small>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="field-data-owner">Володілець даних</label>
+    <input id="field-data-owner" name="data_owner" type="text" class="form-control" value="{{ data.data_owner or '' }}" />
+  </div>
+
+  {# Language select #}
+  <div class="form-group">
+    <label class="form-label" for="field-language">Мова</label>
+    <select id="field-language" name="language" class="form-control">
+      <option value="">-- Оберіть мову --</option>
+      <option value="uk" {% if data.language=='uk' %}selected{% endif %}>Українська</option>
+      <option value="en" {% if data.language=='en' %}selected{% endif %}>Англійська</option>
+    </select>
+  </div>
+
+  {# Розпорядник та ВО Розпорядника інформації (якщо 2 чи більше відповідальних) #}
+  <div class="form-group">
+    <label class="form-label" for="field-responsible-unit">Розпорядник та ВО розпорядника інформації</label>
+    <input id="field-responsible-unit" name="responsible_unit" type="text" class="form-control" value="{{ data.responsible_unit or '' }}" />
+    {% if errors.responsible_unit %}<span class="error-block">{{ errors.responsible_unit }}</span>{% endif %}
+  </div>
+{% endblock %}
+

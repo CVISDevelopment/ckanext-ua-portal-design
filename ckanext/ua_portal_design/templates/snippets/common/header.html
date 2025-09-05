@@ -1,0 +1,113 @@
+<header class="ua-portal-header">
+  <div class="container">
+    <div class="header-content">
+      {# Logo section #}
+      <div class="header-logo">
+        <a href="{{ h.url_for('home.index') }}" class="logo-link">
+          <div class="logo-icon">
+            <img src="/ua_portal_design/images/logo.png" alt="Портал даних України" class="logo-img">
+          </div>
+        </a>
+      </div>
+
+      {# Navigation menu #}
+      <nav class="header-nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="{{ h.url_for('home.index') }}" class="nav-link {% if request.endpoint == 'home.index' %}active{% endif %}">
+              Головна
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ h.url_for('home.about') }}" class="nav-link {% if request.endpoint == 'home.about' %}active{% endif %}">
+              Про портал
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ h.url_for('dataset.search') }}" class="nav-link {% if request.endpoint in ['dataset.search', 'dataset.read'] %}active{% endif %}">
+              Набори даних
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ h.url_for('organization.index') }}" class="nav-link {% if request.endpoint in ['organization.index', 'organization.read'] %}active{% endif %}">
+              Організації
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ h.url_for('group.index') }}" class="nav-link {% if request.endpoint in ['group.index', 'group.read'] %}active{% endif %}">
+              Групи
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      {# User menu #}
+      <div class="header-user">
+        {% if c.userobj %}
+          <div class="user-menu">
+            <button class="user-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <div class="user-avatar">
+                {% if c.userobj.image_url %}
+                  <img src="{{ c.userobj.image_url }}" alt="{{ c.userobj.display_name }}" class="avatar-img">
+                {% else %}
+                  <div class="avatar-placeholder">
+                    {{ c.userobj.display_name[0].upper() if c.userobj.display_name else 'У' }}
+                  </div>
+                {% endif %}
+              </div>
+              <div class="user-info">
+                <span class="user-name">{{ c.userobj.display_name or c.userobj.name }}</span>
+                <span class="user-role">{{ _('Модератор') if c.userobj.sysadmin else _('Користувач') }}</span>
+              </div>
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            
+            <div class="user-dropdown">
+              <div class="dropdown-menu">
+                <a href="{{ h.url_for('user.read', id=c.userobj.name) }}" class="dropdown-item">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 8C10.2091 8 12 6.20914 12 4C12 1.79086 10.2091 0 8 0C5.79086 0 4 1.79086 4 4C4 6.20914 5.79086 8 8 8Z" fill="currentColor"/>
+                    <path d="M8 10C3.58172 10 0 13.5817 0 18H16C16 13.5817 12.4183 10 8 10Z" fill="currentColor"/>
+                  </svg>
+                  Мій профіль
+                </a>
+                {% if c.userobj.sysadmin %}
+                  <a href="{{ h.url_for('admin.index') }}" class="dropdown-item">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M8 1C4.134 1 1 4.134 1 8s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zM8 14c-3.309 0-6-2.691-6-6s2.691-6 6-6 6 2.691 6 6-2.691 6-6 6z" fill="currentColor"/>
+                      <path d="M8 4C6.895 4 6 4.895 6 6h1c0-.551.449-1 1-1s1 .449 1 1c0 .551-.449 1-1 1v1c1.105 0 2-.895 2-2s-.895-2-2-2z" fill="currentColor"/>
+                      <circle cx="8" cy="11" r="1" fill="currentColor"/>
+                    </svg>
+                    Адміністрування
+                  </a>
+                {% endif %}
+                <a href="{{ h.url_for('dashboard.datasets') }}" class="dropdown-item">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 3h12v10H2V3zm1 1v8h10V4H3z" fill="currentColor"/>
+                    <path d="M5 6h6v1H5V6zm0 2h6v1H5V8zm0 2h4v1H5v-1z" fill="currentColor"/>
+                  </svg>
+                  Мої набори даних
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="{{ h.url_for('user.logout') }}" class="dropdown-item logout">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 14H3a1 1 0 01-1-1V3a1 1 0 011-1h3M11 11l3-3-3-3M14 8H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  </svg>
+                  Вийти
+                </a>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div class="auth-links">
+            <a href="{{ h.url_for('user.login') }}" class="auth-link login-link">Увійти</a>
+            <a href="{{ h.url_for('user.register') }}" class="auth-link register-link">Зареєструватися</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+

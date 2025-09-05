@@ -1,0 +1,18 @@
+{% ckan_extends %}
+{% block meta %}
+  {{ super() }}
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+{% endblock %}
+{% block styles %}
+  {{ super() }}
+  {% asset 'ua_portal_design/ua-portal-design' %}
+{% endblock %}
+
+{% block header %}
+  {% include 'header.html' %}
+{% endblock %}
+{% block footer %}
+  {% include 'footer.html' %}
+  {% asset 'ua_portal_design/ua-portal-design-js' %}
+  {% asset 'ua_portal_design/ua-portal-design-dataset-js' %}
+{% endblock %}

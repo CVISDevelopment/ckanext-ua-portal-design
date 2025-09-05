@@ -1,0 +1,5 @@
+recursive-include ckanext/ua_portal_design/templates *
+recursive-include ckanext/ua_portal_design/public *
+recursive-include ckanext/ua_portal_design/assets *
+recursive-include ckanext/ua_portal_design/i18n *
+recursive-include ckanext/ua_portal_design/schemas *

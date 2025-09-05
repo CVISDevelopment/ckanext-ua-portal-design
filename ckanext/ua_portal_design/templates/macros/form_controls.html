@@ -1,0 +1,173 @@
+{#
+UA Portal Design Form Controls Macros
+
+Centralized form components with consistent styling
+#}
+
+{%- macro ua_input(name, id='', label='', value='', placeholder='', type='text', required=false, disabled=false, error='', help_text='', classes=[], attrs={}) -%}
+  <div class="form-group">
+    {%- if label %}
+      <label class="form-label" for="{{ id or name }}">
+        {{ label }}
+        {%- if required %}<span class="text-danger">*</span>{% endif -%}
+      </label>
+    {%- endif %}
+    
+    <input 
+      type="{{ type }}"
+      name="{{ name }}"
+      id="{{ id or name }}"
+      class="form-control{% if error %} is-invalid{% endif %}{% if classes %} {{ classes|join(' ') }}{% endif %}"
+      {%- if value is not none %} value="{{ value }}"{% endif %}
+      {%- if placeholder %} placeholder="{{ placeholder }}"{% endif %}
+      {%- if required %} required{% endif %}
+      {%- if disabled %} disabled{% endif %}
+      {%- for attr, val in attrs.items() %} {{ attr }}="{{ val }}"{% endfor %}
+    />
+    
+    {%- if error %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {%- endif %}
+    
+    {%- if help_text %}
+      <div class="form-text">{{ help_text }}</div>
+    {%- endif %}
+  </div>
+{%- endmacro -%}
+
+{%- macro ua_textarea(name, id='', label='', value='', placeholder='', rows=4, required=false, disabled=false, error='', help_text='', classes=[], attrs={}) -%}
+  <div class="form-group">
+    {%- if label %}
+      <label class="form-label" for="{{ id or name }}">
+        {{ label }}
+        {%- if required %}<span class="text-danger">*</span>{% endif -%}
+      </label>
+    {%- endif %}
+    
+    <textarea 
+      name="{{ name }}"
+      id="{{ id or name }}"
+      class="form-control{% if error %} is-invalid{% endif %}{% if classes %} {{ classes|join(' ') }}{% endif %}"
+      rows="{{ rows }}"
+      {%- if placeholder %} placeholder="{{ placeholder }}"{% endif %}
+      {%- if required %} required{% endif %}
+      {%- if disabled %} disabled{% endif %}
+      {%- for attr, val in attrs.items() %} {{ attr }}="{{ val }}"{% endfor %}
+    >{{ value or '' }}</textarea>
+    
+    {%- if error %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {%- endif %}
+    
+    {%- if help_text %}
+      <div class="form-text">{{ help_text }}</div>
+    {%- endif %}
+  </div>
+{%- endmacro -%}
+
+{%- macro ua_select(name, id='', label='', options=[], selected='', required=false, disabled=false, error='', help_text='', classes=[], attrs={}) -%}
+  <div class="form-group">
+    {%- if label %}
+      <label class="form-label" for="{{ id or name }}">
+        {{ label }}
+        {%- if required %}<span class="text-danger">*</span>{% endif -%}
+      </label>
+    {%- endif %}
+    
+    <select 
+      name="{{ name }}"
+      id="{{ id or name }}"
+      class="form-control{% if error %} is-invalid{% endif %}{% if classes %} {{ classes|join(' ') }}{% endif %}"
+      {%- if required %} required{% endif %}
+      {%- if disabled %} disabled{% endif %}
+      {%- for attr, val in attrs.items() %} {{ attr }}="{{ val }}"{% endfor %}
+    >
+      {%- for option in options %}
+        {%- if option is string %}
+          <option value="{{ option }}"{% if option == selected %} selected{% endif %}>{{ option }}</option>
+        {%- else %}
+          <option value="{{ option.value }}"{% if option.value == selected %} selected{% endif %}>{{ option.label }}</option>
+        {%- endif %}
+      {%- endfor %}
+    </select>
+    
+    {%- if error %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {%- endif %}
+    
+    {%- if help_text %}
+      <div class="form-text">{{ help_text }}</div>
+    {%- endif %}
+  </div>
+{%- endmacro -%}
+
+{%- macro ua_checkbox(name, id='', label='', checked=false, value='1', disabled=false, error='', help_text='', classes=[], attrs={}) -%}
+  <div class="form-group">
+    <div class="form-check">
+      <input 
+        type="checkbox"
+        name="{{ name }}"
+        id="{{ id or name }}"
+        class="form-check-input{% if error %} is-invalid{% endif %}{% if classes %} {{ classes|join(' ') }}{% endif %}"
+        value="{{ value }}"
+        {%- if checked %} checked{% endif %}
+        {%- if disabled %} disabled{% endif %}
+        {%- for attr, val in attrs.items() %} {{ attr }}="{{ val }}"{% endfor %}
+      />
+      
+      {%- if label %}
+        <label class="form-check-label" for="{{ id or name }}">{{ label }}</label>
+      {%- endif %}
+    </div>
+    
+    {%- if error %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {%- endif %}
+    
+    {%- if help_text %}
+      <div class="form-text">{{ help_text }}</div>
+    {%- endif %}
+  </div>
+{%- endmacro -%}
+
+{%- macro ua_radio_group(name, label='', options=[], selected='', required=false, disabled=false, error='', help_text='', classes=[]) -%}
+  <div class="form-group">
+    {%- if label %}
+      <label class="form-label">
+        {{ label }}
+        {%- if required %}<span class="text-danger">*</span>{% endif -%}
+      </label>
+    {%- endif %}
+    
+    {%- for option in options %}
+      <div class="form-check">
+        <input 
+          type="radio"
+          name="{{ name }}"
+          id="{{ name }}-{{ loop.index }}"
+          class="form-check-input{% if error %} is-invalid{% endif %}{% if classes %} {{ classes|join(' ') }}{% endif %}"
+          value="{{ option.value if option is not string else option }}"
+          {%- if (option.value if option is not string else option) == selected %} checked{% endif %}
+          {%- if required %} required{% endif %}
+          {%- if disabled %} disabled{% endif %}
+        />
+        
+        <label class="form-check-label" for="{{ name }}-{{ loop.index }}">
+          {{ option.label if option is not string else option }}
+        </label>
+      </div>
+    {%- endfor %}
+    
+    {%- if error %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {%- endif %}
+    
+    {%- if help_text %}
+      <div class="form-text">{{ help_text }}</div>
+    {%- endif %}
+  </div>
+{%- endmacro -%}
+
+{%- macro ua_hidden(name, value='', id='') -%}
+  <input type="hidden" name="{{ name }}" value="{{ value }}" {% if id %}id="{{ id }}"{% endif %} />
+{%- endmacro -%}

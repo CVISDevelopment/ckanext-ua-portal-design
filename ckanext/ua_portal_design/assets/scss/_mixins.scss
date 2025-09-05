@@ -1,0 +1,172 @@
+// UA Portal Design Mixins
+// Reusable SCSS mixins for consistent styling
+
+// Button mixins
+@mixin ua-button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $ua-space-sm;
+  padding: $ua-space-sm $ua-space-lg;
+  border: 1px solid transparent;
+  border-radius: $ua-radius;
+  font-family: $ua-font-family;
+  font-size: $ua-font-size-base;
+  font-weight: $ua-font-weight-normal;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba($ua-primary, 0.25);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin ua-button-primary {
+  @include ua-button-base;
+  background-color: $ua-primary;
+  border-color: $ua-primary;
+  color: white;
+  
+  &:hover:not(:disabled) {
+    background-color: $ua-primary-hover;
+    border-color: $ua-primary-hover;
+    color: white;
+    text-decoration: none;
+  }
+}
+
+@mixin ua-button-secondary {
+  @include ua-button-base;
+  background-color: transparent;
+  border-color: $ua-primary;
+  color: $ua-primary;
+  
+  &:hover:not(:disabled) {
+    background-color: $ua-primary;
+    color: white;
+    text-decoration: none;
+  }
+}
+
+@mixin ua-button-pill {
+  border-radius: $ua-radius-full;
+}
+
+// Form control mixins
+@mixin ua-form-control {
+  display: block;
+  width: 100%;
+  padding: $ua-space-sm $ua-space-lg;
+  border: 1px solid $ua-border;
+  border-radius: $ua-radius;
+  font-family: $ua-font-family;
+  font-size: $ua-font-size-base;
+  line-height: $ua-line-height-normal;
+  color: $ua-text-primary;
+  background-color: $ua-background;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  
+  &::placeholder {
+    color: $ua-text-muted;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $ua-primary;
+    box-shadow: 0 0 0 0.2rem rgba($ua-primary, 0.15);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: $ua-background-subtle;
+  }
+}
+
+// Card mixins
+@mixin ua-card {
+  background: $ua-background;
+  border: 1px solid $ua-border-light;
+  border-radius: $ua-radius-md;
+  box-shadow: $ua-shadow;
+  overflow: hidden;
+}
+
+@mixin ua-card-body {
+  padding: $ua-space-2xl;
+}
+
+// Layout mixins
+@mixin ua-container {
+  width: 100%;
+  max-width: $ua-container-max-width;
+  margin: 0 auto;
+  padding: 0 $ua-space-xl;
+}
+
+@mixin ua-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin ua-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Typography mixins
+@mixin ua-heading-xl {
+  font-size: $ua-font-size-2xl;
+  font-weight: $ua-font-weight-bold;
+  line-height: $ua-line-height-tight;
+  color: $ua-text-primary;
+}
+
+@mixin ua-heading-lg {
+  font-size: $ua-font-size-xl;
+  font-weight: $ua-font-weight-semibold;
+  line-height: $ua-line-height-tight;
+  color: $ua-text-primary;
+}
+
+@mixin ua-text-secondary {
+  color: $ua-text-secondary;
+  font-size: $ua-font-size-sm;
+  line-height: $ua-line-height-normal;
+}
+
+// Responsive mixins
+@mixin ua-breakpoint-up($breakpoint) {
+  @media (min-width: #{$breakpoint}) {
+    @content;
+  }
+}
+
+@mixin ua-breakpoint-down($breakpoint) {
+  @media (max-width: #{$breakpoint - 1px}) {
+    @content;
+  }
+}
+
+// Animation mixins
+@mixin ua-fade-in {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+  
+  &.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}

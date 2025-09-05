@@ -1,0 +1,289 @@
+// UA Portal Design - Dataset Creation Page Styles
+
+.dataset-create-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0;
+  width: 100%;
+  gap: $ua-space-2xl;
+  margin: $ua-space-xl 0;
+}
+
+.dataset-sidebar {
+  width: $ua-sidebar-width;
+  flex: 0 0 $ua-sidebar-width;
+  background: $ua-background;
+  padding: $ua-space-lg $ua-space-2xl;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $ua-space-sm;
+  min-height: 644px;
+}
+
+.dataset-stages-sidebar {
+  padding: 0;
+  background: transparent;
+  width: 100%;
+}
+
+.dataset-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: $ua-space-xl $ua-space-4xl $ua-space-4xl 0;
+  gap: $ua-space-2xl;
+}
+
+.dataset-form-card {
+  @include ua-card;
+  @include ua-card-body;
+  width: 100%;
+  border-radius: $ua-radius-xl;
+}
+
+.dataset-form-wrapper {
+  .form-group {
+    margin-bottom: $ua-space-lg;
+
+    .form-label {
+      font-weight: $ua-font-weight-normal;
+      color: $ua-text-secondary;
+      margin-bottom: $ua-space-xs;
+      display: block;
+      font-size: $ua-font-size-base;
+      line-height: $ua-line-height-normal;
+    }
+
+    .form-control {
+      border: 1px solid $ua-border;
+      border-radius: $ua-radius;
+      padding: $ua-space-sm $ua-space-lg;
+      height: 40px;
+      font-size: $ua-font-size-base;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+      &:focus {
+        outline: 0;
+        border-color: $ua-primary;
+        box-shadow: 0 0 0 0.2rem rgba($ua-primary, 0.15);
+      }
+
+      &::placeholder {
+        color: $ua-text-muted;
+      }
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 110px;
+      padding-top: 9px;
+      padding-bottom: 4px;
+    }
+
+    select.form-control {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right $ua-space-sm center;
+      background-repeat: no-repeat;
+      background-size: 16px 12px;
+      padding-right: $ua-space-3xl;
+    }
+
+    .form-text {
+      font-size: $ua-font-size-xs;
+      color: $ua-text-muted;
+      margin-top: $ua-space-xs;
+    }
+
+    .error-block {
+      color: $ua-danger;
+      font-size: $ua-font-size-xs;
+      margin-top: $ua-space-xs;
+      display: block;
+    }
+  }
+}
+
+.dataset-form-actions {
+  margin-top: $ua-space-4xl;
+  padding-top: $ua-space-2xl;
+  border-top: 1px solid $ua-border-light;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $ua-space-md;
+
+  .disclaimer-text {
+    font-size: $ua-font-size-sm;
+    color: $ua-text-muted;
+    margin: 0;
+  }
+
+  .form-buttons {
+    display: flex;
+    gap: $ua-space-md;
+    align-items: center;
+
+    .btn {
+      @include ua-button-base;
+      
+      &.btn-outline-primary-pill {
+        @include ua-button-secondary;
+        @include ua-button-pill;
+      }
+
+      &.btn-primary-pill {
+        @include ua-button-primary;
+        @include ua-button-pill;
+      }
+
+      &.btn-cancel {
+        order: 1;
+      }
+
+      &.btn-continue {
+        order: 2;
+      }
+    }
+  }
+}
+
+// Specific field styles for dataset creation
+.dataset-field-title,
+.dataset-field-description {
+  .form-control {
+    font-size: $ua-font-size-base;
+    line-height: $ua-line-height-normal;
+  }
+}
+
+.dataset-field-description {
+  .form-control {
+    min-height: 120px;
+    resize: vertical;
+  }
+}
+
+// Collection basis field
+.dataset-field-collection-basis {
+  .form-control {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  .char-counter {
+    text-align: right;
+    font-size: $ua-font-size-xs;
+    color: $ua-text-muted;
+    margin-top: $ua-space-xs;
+
+    &.warning {
+      color: $ua-warning;
+    }
+
+    &.error {
+      color: $ua-danger;
+    }
+  }
+}
+
+// Keywords field
+.dataset-field-keywords {
+  .form-control {
+    height: auto;
+    min-height: 40px;
+  }
+
+  .tag-suggestions {
+    margin-top: $ua-space-sm;
+    
+    .tag {
+      display: inline-block;
+      padding: $ua-space-xs $ua-space-sm;
+      background: $ua-background-light;
+      border: 1px solid $ua-border;
+      border-radius: $ua-radius-full;
+      font-size: $ua-font-size-sm;
+      color: $ua-text-secondary;
+      margin-right: $ua-space-xs;
+      margin-bottom: $ua-space-xs;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $ua-primary;
+        color: $ua-background;
+        border-color: $ua-primary;
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@include ua-breakpoint-down($ua-breakpoint-lg) {
+  .dataset-create-layout {
+    flex-direction: column;
+    gap: $ua-space-xl;
+  }
+
+  .dataset-sidebar {
+    width: 100%;
+    flex: none;
+    min-height: auto;
+    padding: $ua-space-lg;
+  }
+
+  .dataset-main {
+    align-items: stretch;
+    padding: 0 $ua-space-lg $ua-space-xl;
+  }
+
+  .dataset-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: $ua-space-lg;
+
+    .disclaimer-text {
+      text-align: center;
+    }
+
+    .form-buttons {
+      justify-content: center;
+    }
+  }
+}
+
+@include ua-breakpoint-down($ua-breakpoint-sm) {
+  .dataset-create-layout {
+    margin: $ua-space-lg 0;
+  }
+
+  .dataset-sidebar {
+    padding: $ua-space-md;
+  }
+
+  .dataset-main {
+    padding: 0 $ua-space-md $ua-space-lg;
+  }
+
+  .dataset-form-card {
+    padding: $ua-space-lg;
+  }
+
+  .dataset-form-actions {
+    margin-top: $ua-space-2xl;
+    padding-top: $ua-space-lg;
+
+    .form-buttons {
+      flex-direction: column;
+      width: 100%;
+
+      .btn {
+        width: 100%;
+        order: initial !important;
+      }
+    }
+  }
+}
